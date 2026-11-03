@@ -1,0 +1,78 @@
+<h2>dodaj obywatela</h2>
+
+<form [formGroup]="citizenForm" (ngSubmit)="onSubmit()">
+
+  <div>
+    <label>Imie</label>
+    <input formControlName="firstName" type="text">
+    @if (citizenForm.get('firstName')?.invalid && citizenForm.get('firstName')?.touched){
+      <span class="error">Imie jest wymagane (min. 2 znaki)</span>
+    }
+  </div>
+
+  <div>
+    <label>Nazwisko</label>
+    <input formControlName="lastName" type="text">
+    @if (citizenForm.get('lastName')?.invalid && citizenForm.get('lastName')?.touched){
+      <span class="error">Nazwisko jest wymagane (min. 2 znaki)</span>
+    }
+  </div>
+
+  <div>
+    <label>PESEL</label>
+    <input formControlName="pesel" type="text">
+    @if (citizenForm.get('pesel')?.invalid && citizenForm.get('pesel')?.touched) {
+      <span class="error">PESEL musi miec 11 znakow</span>
+    }
+  </div>
+
+  <div>
+    <label>Data urodzenia</label>
+    <input formControlName="dateOfBirth" type="date">
+  </div>
+
+  <div>
+    <label>Plec</label>
+    <select formControlName="gender">
+      <option value="">-- wybierz --</option>
+      <option value="MALE">Mezczyzna</option>
+      <option value="FEMALE">Kobieta</option>
+    </select>
+  </div>
+
+  <div>
+    <label>Email (opcjonalny)</label>
+    <input formControlName="email" type="email">
+  </div>
+
+  <h3>Adres</h3>
+
+  <div>
+    <label>Ulica</label>
+    <input formControlName="street" type="text">
+  </div>
+
+  <div>
+    <label>Numer budynku</label>
+    <input formControlName="buildingNumber" type="text">
+  </div>
+
+  <div>
+    <label>Miasto</label>
+    <input formControlName="city" type="text">
+  </div>
+
+  <div>
+    <label>Kod pocztowy</label>
+    <input formControlName="zipCode" type="text">
+  </div>
+
+  <div>
+    <label>Wojewodztwo</label>
+    <input formControlName="voivodeship" type="text">
+  </div>
+
+  <button type="submit" [disabled]="citizenForm.invalid">Zapisz</button>
+</form>
+
+<a routerLink="/citizens">Anuluj</a>

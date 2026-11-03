@@ -1,0 +1,24 @@
+
+<p>Liczba obywateli {{ citizens().length }}</p>
+<table>
+  <thead>
+  <tr>
+    <th>Imie</th>
+    <th>Nazwisko</th>
+    <th>PESEL</th>
+  </tr>
+  </thead>
+  <tbody>
+    @for (citizen of citizens(); track citizen.id) {
+      <tr>
+        <td><a [routerLink]="['/citizens', citizen.id]">{{ citizen.firstName }}</a></td>
+        <td>{{ citizen.lastName }}</td>
+        <td>{{ citizen.pesel }}</td>
+      </tr>
+    }
+  </tbody>
+</table>
+<a routerLink="/citizens/new">Dodaj obywatela</a>
+
+
+
