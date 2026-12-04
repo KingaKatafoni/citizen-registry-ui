@@ -1,12 +1,11 @@
-<h1>Citizen Registry</h1>
-<nav>
+<mat-toolbar><span class="brand">Citizen Registry</span>
+
   @if(authService.isLoggedIn()){
-    <a routerLink="/citizens">Obywatele</a>
-    <button (click)="logout()">Wyloguj</button>
+    <a mat-button routerLink="/citizens">Obywatele</a>
+    <button mat-button (click)="logout()">Wyloguj</button>
   } @else {
-    <a routerLink="/login">Zaloguj</a>
+    <a mat-button routerLink="/login">Zaloguj</a>
   }
- 
-</nav>
-<hr>
+
+</mat-toolbar>
 <router-outlet></router-outlet>

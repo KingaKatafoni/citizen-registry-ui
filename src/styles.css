@@ -1,1 +1,102 @@
-/* You can add global styles to this file, and also import other style files */
+/* Globalny wyglad aplikacji. Wspolne klasy uzywane w kazdym ekranie. */
+
+body {
+  background-color: var(--mat-sys-surface-container-low);
+}
+
+/* --- Uklad strony: wysrodkowany pas o stalej szerokosci --- */
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 16px;
+  box-sizing: border-box;
+}
+
+.page-narrow {
+  max-width: 440px;
+}
+
+.page-medium {
+  max-width: 680px;
+}
+
+/* --- Naglowek ekranu --- */
+.page h1,
+.page h2 {
+  margin: 0 0 16px;
+  font: var(--mat-sys-headline-medium);
+}
+
+.page h3 {
+  margin: 8px 0 0;
+  font: var(--mat-sys-title-medium);
+}
+
+/* --- Karta --- */
+.page mat-card {
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+/* --- Formularze: siatka, pola na cala szerokosc --- */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 16px;
+  row-gap: 4px;
+}
+
+.form-grid .full-width {
+  grid-column: 1 / -1;
+}
+
+.form-grid mat-form-field,
+.stack mat-form-field {
+  width: 100%;
+}
+
+/* Jedna kolumna (np. logowanie) */
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Rzad przyciskow wyrownany do prawej */
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.form-grid .actions {
+  grid-column: 1 / -1;
+}
+
+/* --- Komunikat bledu --- */
+.error {
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: var(--mat-sys-error-container);
+  color: var(--mat-sys-on-error-container);
+}
+
+/* --- Tabela --- */
+.page mat-table {
+  width: 100%;
+  background: transparent;
+}
+
+.page .mat-mdc-row:hover {
+  background: var(--mat-sys-surface-container);
+}
+
+/* Waski ekran: formularz w jednej kolumnie */
+@media (max-width: 600px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}

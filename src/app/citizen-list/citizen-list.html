@@ -1,24 +1,49 @@
+<div class="page">
+  @if (errorMessage()) {
+    <p class="error">{{ errorMessage() }}</p>
+  }
 
-<p>Liczba obywateli {{ citizens().length }}</p>
-<table>
-  <thead>
-  <tr>
-    <th>Imie</th>
-    <th>Nazwisko</th>
-    <th>PESEL</th>
-  </tr>
-  </thead>
-  <tbody>
-    @for (citizen of citizens(); track citizen.id) {
-      <tr>
-        <td><a [routerLink]="['/citizens', citizen.id]">{{ citizen.firstName }}</a></td>
-        <td>{{ citizen.lastName }}</td>
-        <td>{{ citizen.pesel }}</td>
-      </tr>
-    }
-  </tbody>
-</table>
-<a routerLink="/citizens/new">Dodaj obywatela</a>
+  <mat-card>
+    <h1>Obywatele {{ totalElements() }}</h1>
+    <mat-table [dataSource]="citizens()">
+      <ng-container matColumnDef="firstName">
+        <th mat-header-cell *matHeaderCellDef>Imię</th>
+        <td mat-cell *matCellDef="let citizen">{{ citizen.firstName }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="lastName">
+        <th mat-header-cell *matHeaderCellDef>Nazwisko</th>
+        <td mat-cell *matCellDef="let citizen">{{ citizen.lastName }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="pesel">
+        <th mat-header-cell *matHeaderCellDef>PESEL</th>
+        <td mat-cell *matCellDef="let citizen">{{ citizen.pesel }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="details">
+        <th mat-header-cell *matHeaderCellDef>Info</th>
+        <td mat-cell *matCellDef="let citizen"><a mat-button [routerLink]="['/citizens', citizen.id]">Więcej</a></td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+    </mat-table>
+
+    <mat-paginator [length]="totalElements()"
+                   [pageSize]="pageSize"
+                   [pageIndex]="currentPage()"
+                   aria-label="Select Page"
+                   (page)="onPageChange($event)"
+    >
+
+    </mat-paginator>
+  </mat-card>
+  <div class="actions">
+    <a mat-flat-button routerLink="/citizens/new">Dodaj obywatela</a>
+  </div>
+</div>
+
 
 
 

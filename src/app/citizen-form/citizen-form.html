@@ -1,78 +1,145 @@
-<h2>dodaj obywatela</h2>
+<div class="page page-medium">
+<h2>Dodaj obywatela</h2>
 
-<form [formGroup]="citizenForm" (ngSubmit)="onSubmit()">
+@if (errorMessage()) {
+  <p class="error">{{ errorMessage() }}</p>
+}
 
-  <div>
-    <label>Imie</label>
-    <input formControlName="firstName" type="text">
-    @if (citizenForm.get('firstName')?.invalid && citizenForm.get('firstName')?.touched){
-      <span class="error">Imie jest wymagane (min. 2 znaki)</span>
-    }
-  </div>
+<mat-card>
+  <form class="form-grid" [formGroup]="citizenForm" (ngSubmit)="onSubmit()">
 
-  <div>
-    <label>Nazwisko</label>
-    <input formControlName="lastName" type="text">
-    @if (citizenForm.get('lastName')?.invalid && citizenForm.get('lastName')?.touched){
-      <span class="error">Nazwisko jest wymagane (min. 2 znaki)</span>
-    }
-  </div>
+    <mat-form-field>
+      <mat-label>Imie</mat-label>
+      <input matInput formControlName="firstName" type="text">
+      <mat-error>
+        @if (citizenForm.get('firstName')?.invalid) {
+          Imie jest wymagane (min. 2 znaki)
+        }
+      </mat-error>
+    </mat-form-field>
 
-  <div>
-    <label>PESEL</label>
-    <input formControlName="pesel" type="text">
-    @if (citizenForm.get('pesel')?.invalid && citizenForm.get('pesel')?.touched) {
-      <span class="error">PESEL musi miec 11 znakow</span>
-    }
-  </div>
+    <mat-form-field>
+      <mat-label>Nazwisko</mat-label>
+      <input matInput formControlName="lastName" type="text">
+      <mat-error>
+        @if (citizenForm.get('lastName')?.invalid) {
+          Nazwisko jest wymagane (min. 2 znaki)
+        }
+      </mat-error>
+    </mat-form-field>
 
-  <div>
-    <label>Data urodzenia</label>
-    <input formControlName="dateOfBirth" type="date">
-  </div>
+    <mat-form-field>
+      <mat-label>PESEL</mat-label>
+      <input matInput formControlName="pesel" type="text">
+      <mat-error>
+        @if (citizenForm.get('pesel')?.hasError('required')) {
+          Pole PESEL nie może być puste
+        } @else if (citizenForm.get('pesel')?.hasError('pattern') && citizenForm.get('pesel')?.touched) {
+          PESEL musi składać się z cyfr
+        } @else if ((citizenForm.get('pesel')?.hasError('minlength') || citizenForm.get('pesel')?.hasError('maxlength'))) {
+          PESEL musi składać się z 11 cyfr
+        }
+      </mat-error>
+    </mat-form-field>
 
-  <div>
-    <label>Plec</label>
-    <select formControlName="gender">
-      <option value="">-- wybierz --</option>
-      <option value="MALE">Mezczyzna</option>
-      <option value="FEMALE">Kobieta</option>
-    </select>
-  </div>
+    <mat-form-field>
+      <mat-label>Data urodzenia</mat-label>
+      <input matInput formControlName="dateOfBirth" type="date">
+      <mat-error>
+        @if (citizenForm.get('dateOfBirth')?.hasError('required')) {
+          Data urodzenia jest wymagana
+        } @else if (citizenForm.get('dateOfBirth')?.hasError('notPast')) {
+          Data urodzenia musi być w przeszlosci
+        }
+      </mat-error>
+    </mat-form-field>
 
-  <div>
-    <label>Email (opcjonalny)</label>
-    <input formControlName="email" type="email">
-  </div>
+    <mat-form-field>
+      <mat-label>Plec</mat-label>
+      <mat-select formControlName="gender">
+        <mat-option value="">-- wybierz --</mat-option>
+        <mat-option value="MALE">Mezczyzna</mat-option>
+        <mat-option value="FEMALE">Kobieta</mat-option>
+      </mat-select>
+      <mat-error>
+        @if (citizenForm.get('gender')?.invalid) {
+          Plec jest wymagana
+        }
+      </mat-error>
 
-  <h3>Adres</h3>
+    </mat-form-field>
 
-  <div>
-    <label>Ulica</label>
-    <input formControlName="street" type="text">
-  </div>
+    <mat-form-field class="full-width">
+      <mat-label>Email (opcjonalny)</mat-label>
+      <input matInput formControlName="email" type="email">
+      <mat-error>
+        @if (citizenForm.get('email')?.hasError('email')) {
+          Wpisz poprawny adres email
+        }
+      </mat-error>
+    </mat-form-field>
 
-  <div>
-    <label>Numer budynku</label>
-    <input formControlName="buildingNumber" type="text">
-  </div>
+    <h3 class="full-width">Adres</h3>
 
-  <div>
-    <label>Miasto</label>
-    <input formControlName="city" type="text">
-  </div>
+    <mat-form-field class="full-width">
+      <mat-label>Ulica</mat-label>
+      <input matInput formControlName="street" type="text">
+      <mat-error>
+        @if (citizenForm.get('street')?.invalid) {
+          Ulica jest wymagana
+        }
+      </mat-error>
+    </mat-form-field>
 
-  <div>
-    <label>Kod pocztowy</label>
-    <input formControlName="zipCode" type="text">
-  </div>
+    <mat-form-field>
+      <mat-label>Numer budynku</mat-label>
+      <input matInput formControlName="buildingNumber" type="text">
+      <mat-error>
+        @if (citizenForm.get('buildingNumber')?.invalid) {
+          Numer domu jest wymagany
+        }
+      </mat-error>
+    </mat-form-field>
 
-  <div>
-    <label>Wojewodztwo</label>
-    <input formControlName="voivodeship" type="text">
-  </div>
+    <mat-form-field>
+      <mat-label>Miasto</mat-label>
+      <input matInput formControlName="city" type="text">
+      <mat-error>
+        @if (citizenForm.get('city')?.invalid) {
+          Miasto jest wymagane
+        }
+      </mat-error>
 
-  <button type="submit" [disabled]="citizenForm.invalid">Zapisz</button>
-</form>
+    </mat-form-field>
 
-<a routerLink="/citizens">Anuluj</a>
+    <mat-form-field>
+      <mat-label>Kod pocztowy</mat-label>
+      <input matInput formControlName="zipCode" type="text">
+      <mat-error>
+        @if (citizenForm.get('zipCode')?.invalid) {
+          Kod pocztowy jest wymagany
+        }
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Wojewodztwo</mat-label>
+      <input matInput formControlName="voivodeship" type="text">
+      <mat-error>
+        @if (citizenForm.get('voivodeship')?.invalid) {
+          Województwo jest wymagane
+        }
+      </mat-error>
+    </mat-form-field>
+
+    <div class="actions">
+      <a mat-button routerLink="/citizens">Anuluj</a>
+      <button mat-flat-button type="submit" [disabled]="citizenForm.invalid">Zapisz</button>
+    </div>
+<!--    @if (errorMessage()) {-->
+<!--      <p class="error">{{ errorMessage() }}</p>-->
+<!--    }-->
+  </form>
+
+</mat-card>
+</div>

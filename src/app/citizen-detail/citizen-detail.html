@@ -1,3 +1,37 @@
-<h2>Szczegoly obywatela #{{ citizenId }}</h2>
-<p>Tu wyswietlimy dane z API (w nastepnych lekcjach).</p>
-<a routerLink="/citizens">Wroc do listy</a>
+<div class="page page-medium">
+<h2>Szczegóły obywatela #{{ citizenId }}</h2>
+<mat-card>
+  @if (citizen(); as c) {
+    <mat-card-title>
+      <p>{{ c.firstName}} {{c.lastName}}</p>
+    </mat-card-title>
+    <p> PESEL:  {{c.pesel}} </p>
+    <p>Data urodzenia:  {{c.dateOfBirth}} </p>
+    @if(c.gender === 'MALE'){
+      <p>Płeć: Mężczyzna</p>
+    } @else {
+      <p>Płeć: Kobieta</p>
+    }
+    @if(c.email){
+      <p>{{c.email }}</p>
+    }
+    @if(c.address; as a){
+      <mat-card>
+        <mat-card-title> Adres </mat-card-title>
+        <p>Ulica: {{a.street}}</p>
+        <p>Numer domu: {{a.buildingNumber}}</p>
+        <p>Kod pocztowy: {{a.zipCode}}</p>
+        <p>Miasto: {{a.city}}</p>
+        <p>Województwo: {{a.voivodeship}}</p>
+      </mat-card>
+    }
+
+  }
+</mat-card>
+@if (errorMessage()) {
+  <p class="error">{{ errorMessage() }}</p>
+}
+<div class="actions">
+  <a mat-button routerLink="/citizens">Wróć do listy</a>
+</div>
+</div>
